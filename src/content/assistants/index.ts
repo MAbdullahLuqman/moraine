@@ -1,0 +1,60 @@
+import { z } from 'zod'
+
+const assistantSchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  name: z.string(),
+  website: z.string().url(),
+  asset: z.string().nullable(),
+  platform: z.string(),
+  fileHandling: z.string(),
+  limitations: z.string(),
+  verifiedAt: z.string().nullable(),
+})
+
+export const assistants = assistantSchema.array().parse([
+  {
+    id: 'chatgpt',
+    slug: 'chatgpt',
+    name: 'ChatGPT',
+    website: 'https://chatgpt.com',
+    asset: '/assistants/chatgpt.svg',
+    platform: 'Web in desktop Chrome',
+    fileHandling: 'Pair specific support requires verification',
+    limitations: 'Destination behavior may change',
+    verifiedAt: null,
+  },
+  {
+    id: 'claude',
+    slug: 'claude',
+    name: 'Claude',
+    website: 'https://claude.ai',
+    asset: '/assistants/claude.svg',
+    platform: 'Web in desktop Chrome',
+    fileHandling: 'Pair specific support requires verification',
+    limitations: 'Destination behavior may change',
+    verifiedAt: null,
+  },
+  {
+    id: 'gemini',
+    slug: 'gemini',
+    name: 'Gemini',
+    website: 'https://gemini.google.com',
+    asset: null,
+    platform: 'Web in desktop Chrome',
+    fileHandling: 'Pair specific support requires verification',
+    limitations: 'Destination behavior may change',
+    verifiedAt: null,
+  },
+  {
+    id: 'grok',
+    slug: 'grok',
+    name: 'Grok',
+    website: 'https://grok.com',
+    asset: null,
+    platform: 'Web in desktop Chrome',
+    fileHandling: 'Pair specific support requires verification',
+    limitations: 'Destination behavior may change',
+    verifiedAt: null,
+  },
+])

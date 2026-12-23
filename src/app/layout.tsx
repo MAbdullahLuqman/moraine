@@ -1,0 +1,37 @@
+import type { Metadata } from 'next'
+import { Navigation } from '@/components/layout/navigation'
+import { Footer } from '@/components/layout/footer'
+import { JsonLd, organization, website, software } from '@/lib/seo/schema'
+import { site } from '@/config/site'
+import '@/styles/globals.css'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  robots:
+    site.environment === 'production'
+      ? undefined
+      : { index: false, follow: false },
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-white focus:p-3"
+        >
+          Skip to content
+        </a>
+        <Navigation />
+        <main id="main">{children}</main>
+        <Footer />
+        <JsonLd data={organization} />
+        <JsonLd data={website} />
+        <JsonLd data={software} />
+      </body>
+    </html>
+  )
+}
