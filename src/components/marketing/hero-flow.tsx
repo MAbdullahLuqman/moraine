@@ -131,6 +131,7 @@ export function HeroFlow({ id }: { id?: string }) {
       }
       setAction(null)
     }
+    setOffsets({})
     dragStart.current = null
     setDragging(null)
     setOverPanel(false)
@@ -322,9 +323,6 @@ export function HeroFlow({ id }: { id?: string }) {
               : 'Choose an option for the example chat.'}
         </p>
       </div>
-      <p className="hero-flow-disclaimer">
-        Interactive example · no real conversation is read or sent
-      </p>
     </div>
   )
 }

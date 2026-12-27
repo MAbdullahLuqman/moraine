@@ -84,6 +84,9 @@ export function Footer() {
           services shown.
           {site.environment === 'staging' ? ' Staging prototype.' : ''}
         </div>
+        <div className="footer-wordmark" aria-hidden="true">
+          Moraine
+        </div>
       </div>
     </footer>
   )

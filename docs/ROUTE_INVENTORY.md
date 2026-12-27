@@ -6,6 +6,8 @@ Published in the registry: `/`, `/download`, `/help`, `/transfer`, `/trust`, `/u
 
 Registry totals: 12 published pages, 4 noindex samples, and 25 unpublished draft routes. The staging environment keeps every page noindex and its sitemap empty.
 
+Development-only: `/admin` shows a read-only overview of the route registry and content records. It returns 404 in production builds and is absent from the public registry and sitemap.
+
 ## Proposed, unpublished
 
 All other requested transfer, comparison, export, documentation, company, and business routes are recorded as `draft` in `src/config/routes.ts`. They are not empty public pages. The comparison template exists but no comparison record has been approved.

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0d2620"/>
+      <stop offset="1" stop-color="#176a57"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9f3eb"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <path fill="#286f5c" d="m0 752 185-184 142 125 230-231 286 303 242-227 267 242 248-182v302H0z"/>
+  <path fill="#a8cdb8" d="m580 900 362-550 398 550z"/>
+  <path fill="url(#snow)" d="m641 900 301-550 398 550z"/>
+  <path fill="#dbe9dc" d="m942 350 398 550H942z"/>
+  <path fill="#f9fcf8" d="m822 900 474-426 364 426z"/>
+  <path fill="#e2eee4" d="m1296 474 364 426h-364z"/>
+  <path fill="#154d41" d="M0 868c288-86 455-53 662-5 221 52 385 24 566-31 124-38 254-43 372-14v82H0z"/>
+</svg>

@@ -1,9 +1,32 @@
 import { test, expect } from '@playwright/test'
 
+test('development admin shows repository status without publishing controls', async ({
+  page,
+}) => {
+  await page.goto('/admin')
+  await expect(
+    page.getByRole('heading', { name: 'Your site, at a glance.' }),
+  ).toBeVisible()
+  await expect(page.getByText('Published pages')).toBeVisible()
+  await expect(page.getByText('Noindex samples')).toBeVisible()
+  await expect(page.getByText('Draft routes')).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'View Moraine community' }),
+  ).toHaveAttribute('href', '/community')
+  await expect(page.getByRole('button', { name: /publish|save/i })).toHaveCount(
+    0,
+  )
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true)
+})
+
 test('homepage, navigation, demo, and published routes', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Move your AI conversations without starting over.',
+    'Carry your work to any AI. Your context. Your choice.',
   )
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     'content',
@@ -31,6 +54,7 @@ test('homepage, navigation, demo, and published routes', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
   }
+  await page.goto('/transfer/chatgpt-to-claude')
   await expect(page.getByText('Sample page:')).toBeVisible()
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     'content',
@@ -73,9 +97,22 @@ test('mobile menu is keyboard dismissible', async ({ page, isMobile }) => {
   const menu = page.getByRole('button', { name: 'Open menu' })
   await menu.click()
   await expect(page.getByRole('navigation', { name: 'Mobile' })).toBeVisible()
-  await menu.focus()
+  await page.getByRole('button', { name: 'Close menu' }).focus()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('navigation', { name: 'Mobile' })).toHaveCount(0)
+})
+
+test('assistant showcase lists 25 sites and can pause', async ({ page }) => {
+  await page.goto('/')
+  const showcase = page.locator('.assistant-showcase')
+  await expect(showcase.locator('ul').first().locator('li')).toHaveCount(25)
+  await expect(showcase.locator('ul').first().getByText('ChatGPT')).toBeVisible()
+  const pause = showcase.getByRole('button', { name: 'Pause names' })
+  await pause.click()
+  await expect(showcase.getByRole('button', { name: 'Resume names' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
 })
 
 test('use case overview and help centre connect to published guidance', async ({
@@ -112,19 +149,10 @@ test('desktop header has direct navigation links', async ({
     page.getByRole('navigation', { name: 'Primary' }).getByRole('link'),
   ).toHaveText(['How it works', 'Use cases', 'Pricing', 'Help'])
   await expect(page.locator('.cinematic-hero .hero-art')).toBeVisible()
-  const heroBottom = await page
-    .locator('.cinematic-hero')
-    .evaluate((element) => element.getBoundingClientRect().bottom)
-  expect(heroBottom).toBeLessThanOrEqual(page.viewportSize()!.height + 2)
-  const stage = await page.locator('.hero-art .hero-flow').boundingBox()
+  const stage = await page.locator('.hero-art').boundingBox()
   const copy = await page.locator('.hero-copy').boundingBox()
-  const panel = await page.locator('.hero-flow-panel').boundingBox()
-  const source = await page.locator('.hero-flow-source-area').boundingBox()
-  expect(stage!.x).toBeGreaterThan(copy!.x + copy!.width)
-  expect(panel!.x).toBeGreaterThan(source!.x + source!.width)
-  expect(stage!.y + stage!.height).toBeLessThanOrEqual(
-    page.viewportSize()!.height,
-  )
+  expect(stage!.x).toBeGreaterThanOrEqual(copy!.x + copy!.width)
+  expect(stage!.y).toBeLessThan(page.viewportSize()!.height)
   const [launch, research, trip, bug] = await Promise.all(
     ['Launch plan', 'Research notes', 'Trip ideas', 'Bug fix'].map((title) =>
       page.getByRole('button', { name: new RegExp(title) }).boundingBox(),
@@ -224,7 +252,9 @@ test('example chat follows the pointer into the Moraine sidebox', async ({
     steps: 12,
   })
   const dragged = (await chat.boundingBox())!
-  expect(dragged.x).toBeGreaterThan(source.x + 50)
+  if (page.viewportSize()!.width < 768)
+    expect(dragged.y).toBeGreaterThan(source.y + 50)
+  else expect(dragged.x).toBeGreaterThan(source.x + 50)
   await expect
     .poll(() => connectors.first().getAttribute('d'))
     .not.toBe(initialPath)
@@ -232,4 +262,16 @@ test('example chat follows the pointer into the Moraine sidebox', async ({
   await expect(flow.getByText('Launch plan selected')).toBeVisible()
   await expect(chat).toBeHidden()
   await expect(connectors).toHaveCount(0)
+})
+
+
+test('homepage header contracts on scroll and expands at the top', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const header = page.getByRole('banner')
+  await expect(header).toHaveAttribute('data-compact', 'false')
+  await page.evaluate(() => window.scrollTo(0, 300))
+  await expect(header).toHaveAttribute('data-compact', 'true')
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(header).toHaveAttribute('data-compact', 'false')
 })

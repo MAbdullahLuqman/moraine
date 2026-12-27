@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Menu, X } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { storeUrl } from '@/config/site'
 
 const links = [
@@ -15,10 +15,17 @@ const links = [
 
 export function Navigation() {
   const [open, setOpen] = useState(false)
+  const [compact, setCompact] = useState(false)
+  useEffect(() => {
+    const sync = () => setCompact(window.scrollY > 48)
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    return () => window.removeEventListener('scroll', sync)
+  }, [])
   const button = useRef<HTMLButtonElement>(null)
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-compact={compact || open}>
       <div className="container-page flex h-19 items-center justify-between gap-6">
         <Link href="/" className="site-brand" onClick={() => setOpen(false)}>
           <Image

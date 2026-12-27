@@ -6,6 +6,8 @@ Pending founder verification: exact current extension version and free limits; p
 
 The Chrome Web Store listing is a public product description, not a substitute for hands on testing. The sample transfer page is deliberately noindex.
 
-Homepage copy supplied on 2026-12-22 specifies 25 assistants, no account, and browser based use. Recheck the assistant count against the extension before production publication.
+Homepage copy supplied on 2026-12-22 specifies 25 assistants, no account, and browser based use. The count now matches the installed extension version noted below; recheck it when the extension changes.
+
+The installed Moraine extension version 1.5.9 site configuration was manually checked on 2026-12-27. It lists 25 named AI websites, recorded in `src/content/assistants/showcase.ts`. The Chrome Web Store listing also says 25 websites. This verifies the displayed names and count, not pair specific behavior, file handling, or approved third party logos.
 
 The `/pricing` page is a noindex status page and shows no proposed amounts. `/security` and `/privacy` are noindex product overviews, not approved security statements or a legal privacy policy. The `/community` page points to existing help and contact paths; no public forum is claimed.

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/button-link'
 import { HeroFlow } from '@/components/marketing/hero-flow'
+import { AssistantShowcase } from '@/components/marketing/assistant-showcase'
 import { FeatureExplorer } from '@/components/marketing/feature-explorer'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { storeUrl } from '@/config/site'
@@ -28,12 +29,17 @@ export default function Home() {
       <section className="cinematic-hero">
         <div className="container-page hero-layout">
           <div className="hero-copy">
-            <p className="cinematic-kicker mb-7">
-              MORAINE / YOUR WORK TRAVELS WITH YOU
-            </p>
+            <p className="cinematic-kicker mb-7">Desktop Chrome extension</p>
             <h1 className="cinematic-title">
-              Carry your work to any AI. <em>Your context. Your choice.</em>
+              Carry your work <span>to any AI.</span>{' '}
+              <em>
+                Your context. <span>Your choice.</span>
+              </em>
             </h1>
+            <p className="hero-intro">
+              Bring the conversation, decisions, and files you choose into your
+              next AI chat. Review the draft before you send.
+            </p>
             <div className="hero-actions flex flex-wrap gap-3">
               <ButtonLink href={storeUrl}>Add to Chrome</ButtonLink>
               <Link
@@ -52,6 +58,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <AssistantShowcase />
+      <FeatureExplorer />
       <section className="hero-reveal" aria-labelledby="try-heading">
         <div className="container-page">
           <ul className="hero-facts" aria-label="Moraine at a glance">
@@ -207,7 +215,33 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <FeatureExplorer />
+      <section className="workflow section">
+        <div className="container-page">
+          <h2 className="section-title">From one chat to the next.</h2>
+          <ol>
+            {[
+              [
+                'Choose a conversation',
+                'Open the source chat in desktop Chrome.',
+              ],
+              [
+                'Prepare your handoff',
+                'Choose Full chat or a shorter Brief, then check any selected files.',
+              ],
+              [
+                'Review the draft',
+                'Drop the handoff into the next assistant. Check the draft and reattach missing files before sending.',
+              ],
+            ].map(([title, body], i) => (
+              <li key={title}>
+                <small>Step {i + 1}</small>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
       <section className="cinematic-use-cases section" id="use-cases">
         <div className="container-page">
           <p className="eyebrow text-center">Where it helps</p>
@@ -224,27 +258,56 @@ export default function Home() {
             {[
               {
                 name: 'Developers',
+                visual: (
+                  <pre className="case-diff">
+                    <del>− return cached</del>
+                    <ins>+ return fresh</ins>
+                  </pre>
+                ),
                 body: 'Carry debugging context and code to another assistant.',
                 href: '/use-cases/developers',
               },
               {
                 name: 'Researchers',
+                visual: (
+                  <div className="case-source">
+                    <small>Field notes</small>
+                    <blockquote>
+                      “The strongest signal is <mark>repeat use</mark>.”
+                    </blockquote>
+                  </div>
+                ),
                 body: 'Keep earlier questions and sources in view.',
                 href: '/use-cases/researchers',
               },
               {
                 name: 'Everyday users',
+                visual: (
+                  <div className="case-thread">
+                    <span>Weekend in the hills?</span>
+                    <span>Let’s keep the trail shortlist.</span>
+                  </div>
+                ),
                 body: 'Continue a useful chat without rebuilding the prompt.',
                 href: '/use-cases/everyday-users',
               },
               {
                 name: 'Organisations',
+                visual: (
+                  <ul className="case-list">
+                    <li>✓ Project brief</li>
+                    <li>✓ Decisions so far</li>
+                    <li>○ Next steps</li>
+                  </ul>
+                ),
                 body: 'Explore a repeatable workflow for teams.',
                 href: '/use-cases/organisations',
               },
-            ].map(({ name, body, href }, index) => (
+            ].map(({ name, body, href, visual }) => (
               <div className="use-case-card" key={name}>
-                <span className="use-case-number mono">0{index + 1} / 04</span>
+                <div className="case-visual" aria-hidden="true">
+                  {visual}
+                </div>
                 <h3>{name}</h3>
                 <p>{body}</p>
                 <Link href={href} className="use-case-link">
@@ -255,7 +318,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section bg-forest text-white">
+      <section className="home-privacy section bg-forest">
         <div className="container-page grid items-center gap-12 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#9bdfbb]">
@@ -267,7 +330,7 @@ export default function Home() {
           </div>
           <div>
             <LockKeyhole className="mb-6 text-[#9bdfbb]" size={36} />
-            <p className="text-lg leading-8 text-white/70">
+            <p className="privacy-copy text-lg leading-8">
               Moraine prepares transfers in your browser. The destination
               assistant receives only what you choose to share, and Moraine does
               not send the draft for you. Review attachment behavior for each
@@ -282,10 +345,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section
-        className="section container-page grid gap-12 lg:grid-cols-2"
-        id="faq"
-      >
+      <section className="home-faq section grid gap-12 lg:grid-cols-2" id="faq">
         <div>
           <p className="eyebrow">Pricing & questions</p>
           <h2 className="section-title mt-5">Start with the extension.</h2>
@@ -325,8 +385,8 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="bg-[#dcece1] py-17" id="about">
-        <div className="container-page flex flex-wrap items-center justify-between gap-8">
+      <section className="mountain-close" id="about">
+        <div className="closing-card container-page">
           <div>
             <p className="eyebrow">Make the next move</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
