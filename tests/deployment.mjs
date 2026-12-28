@@ -7,6 +7,12 @@ assert.ok(pkg.dependencies['@opennextjs/cloudflare'])
 assert.ok(pkg.devDependencies.wrangler)
 assert.equal(config.build.command, 'npm run build:worker')
 assert.equal(pkg.scripts['build:worker'], 'opennextjs-cloudflare build')
+assert.equal(pkg.scripts.build, 'opennextjs-cloudflare build')
+assert.equal(pkg.scripts['build:next'], 'next build --webpack')
+assert.ok(
+  existsSync('.open-next/.build/open-next.config.mjs'),
+  'Cloudflare deploy requires the compiled OpenNext configuration',
+)
 assert.ok(
   existsSync(config.main),
   'OpenNext must generate the Worker entrypoint',

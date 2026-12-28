@@ -6,7 +6,7 @@
 
 The committed npm lockfile is the install source for CI and Cloudflare; run `npm ci`. CI uses npm throughout so it does not generate an unformatted `pnpm-lock.yaml` during installation.
 
-`npm run build:worker` builds Next.js and generates `.open-next/worker.js` with OpenNext. Wrangler's custom build command runs this automatically before a deploy. If the Cloudflare dashboard overrides build commands, use `npm run build:worker` for the build and `npx opennextjs-cloudflare deploy` for deployment, targeting `moraine`. Configure environment variables in the hosting environment. Build and dry-run checks do not authorize a live deployment.
+`npm run build` and `npm run build:worker` build the Next.js app and generate `.open-next/worker.js` plus the compiled OpenNext configuration. OpenNext invokes `npm run build:next` internally to prevent recursive builds. Cloudflare can keep its build command as `npm run build` and its deploy command as `npx wrangler deploy`, targeting `moraine`. Wrangler detects OpenNext and delegates deployment to the adapter; its custom build hook alone does not ensure that the adapter’s compiled configuration exists. Configure environment variables in the hosting environment. Build and dry-run checks do not authorize a live deployment.
 
 Run `node tests/deployment.mjs` after building the Worker to check generated assets, tooling, and the self-reference. CI builds the Worker through OpenNext, which invokes the regular Next.js production build.
 
@@ -22,7 +22,9 @@ Playwright uses a local mock Auth/Data API backed by embedded PostgreSQL, with t
 
 ## Content database and Help inbox
 
-Run the entire `supabase/setup.sql` file in the Supabase SQL Editor as the database owner. It combines the versioned migrations and is safe to rerun: tables, revisions, support requests, and accounts are preserved. Existing functions and policies are updated in transactions. Do not drop tables to resolve an already-exists error. The initial CMS membership is granted to the confirmed owner account `abdullah@klarai.uk`.
+SQL files are intentionally ignored by Git and kept locally. New clones need a private copy of `supabase/setup.sql` for database setup and tests. CI restores it from the repository Actions secret `CMS_TEST_SETUP_SQL`; update that secret whenever the private setup SQL changes. The workflow fails explicitly if the secret is missing. SQL files remain accessible in older Git commits; this change does not rewrite history.
+
+Run the entire local `supabase/setup.sql` file in the Supabase SQL Editor as the database owner. It combines the versioned migrations and is safe to rerun: tables, revisions, support requests, and accounts are preserved. Existing functions and policies are updated in transactions. Do not drop tables to resolve an already-exists error. The initial CMS membership is granted to the confirmed owner account `abdullah@klarai.uk`.
 
 Open `/admin` and choose **Initialize page library** to import the 22 records. The transfer, export, and use-case hubs and four existing use cases preserve their source publication state; the existing ChatGPT-to-Claude sample remains a sample. New guides are drafts. The sidebar provides separate Transfers, Export, Use cases, Features, and Help inbox sections. Main landing pages use the same revision editor as their guides.
 

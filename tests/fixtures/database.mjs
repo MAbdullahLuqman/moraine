@@ -19,14 +19,6 @@ export async function createTestDatabase() {
       ('11111111-1111-4111-8111-111111111111', 'abdullah@klarai.uk', now()),
       ('22222222-2222-4222-8222-222222222222', 'reader@example.test', now());
   `)
-  await db.exec(
-    readFileSync('supabase/migrations/202612280001_content_studio.sql', 'utf8'),
-  )
-  await db.exec(
-    readFileSync('supabase/migrations/202612280002_help_inbox.sql', 'utf8'),
-  )
-  await db.exec(
-    readFileSync('supabase/migrations/202612280004_feature_pages.sql', 'utf8'),
-  )
+  await db.exec(readFileSync('supabase/setup.sql', 'utf8'))
   return db
 }
