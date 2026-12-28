@@ -121,9 +121,14 @@ await assert.rejects(
     ]),
   /CMS_FIXED_DATE/,
 )
-await assert.rejects(
-  () => call('cms_approve_revision', ['/transfer/gemini-to-claude', 1]),
-  /CMS_PAIR_CHECK_REQUIRED/,
+await call('cms_approve_revision', ['/transfer/gemini-to-claude', 1])
+assert.ok(
+  (
+    await db.query(
+      "select approved_at from public.cms_revisions where page_path = '/transfer/gemini-to-claude' and revision = 1",
+    )
+  ).rows[0].approved_at,
+  'workflow notes are optional',
 )
 await call('cms_save_revision', [
   '/transfer/gemini-to-claude',

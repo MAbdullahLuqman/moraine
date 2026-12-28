@@ -1,6 +1,6 @@
 # Agent instructions
 
-Read `docs/PRODUCT_FACTS.md` and `docs/ROUTE_INVENTORY.md` before adding claims or routes. Never publish a pair or comparison based only on a proposed slug. Pair details require a current manual check, date, and editorial review. Do not invent prices, attachment support, customer evidence, security certifications, or competitor capabilities.
+Read `docs/PRODUCT_FACTS.md` and `docs/ROUTE_INVENTORY.md` before adding claims or routes. Never publish a pair or comparison based only on a proposed slug. Pair details require editorial review. Per the owner’s 2026-12-28 instruction, workflow check dates and notes are optional and must not block approval or publication. Never invent test results. Do not invent prices, attachment support, customer evidence, security certifications, or competitor capabilities.
 
 Use server components by default. Keep the route registry, sitemap, internal links, and documentation in sync. New published pages need unique metadata, a direct answer, limitations, useful links, and a content review date where relevant. Staging stays noindex. Never deploy to the live domain without explicit approval.
 

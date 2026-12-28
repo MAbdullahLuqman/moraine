@@ -120,7 +120,7 @@ export async function approveContent(path: string, revision: number) {
       error:
         'This revision contains invalid fields. Edit and save a corrected draft.',
     }
-  const problems = approvalProblems(path, content.data)
+  const problems = approvalProblems(content.data)
   if (problems.length) return { error: problems.join(' ') }
   const { error } = await client.rpc('cms_approve_revision', {
     p_path: path,

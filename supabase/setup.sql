@@ -1,5 +1,4 @@
--- Safe to rerun in the Supabase SQL Editor as the database owner.
--- Existing content, revisions, support messages, and accounts are preserved.
+-- Safe to rerun; existing content, support messages and accounts are preserved.
 
 begin;
 
@@ -135,11 +134,7 @@ begin
     or jsonb_typeof(p_content->'related') is distinct from 'array'
     or jsonb_array_length(p_content->'related') = 0
   then raise exception 'CMS_REVIEW_REQUIRED'; end if;
-  if (p_path like '/transfer/%' or p_content->>'sourceDocument' = 'phase-1-2026-12-28') and (
-    coalesce(p_content->>'verificationDate', '') !~ '^\d{4}-\d{2}-\d{2}$'
-    or (p_content->>'verificationDate')::date not between current_date - 90 and current_date
-    or coalesce(length(trim(p_content->>'verificationNotes')), 0) < 20
-  ) then raise exception 'CMS_PAIR_CHECK_REQUIRED'; end if;
+
 end;
 $$;
 revoke all on function public.cms_check_approval(text, jsonb) from public;
@@ -326,6 +321,27 @@ grant execute on function public.cms_update_support(uuid, text) to authenticated
 
 update public.cms_pages set baseline = 'published' where path = '/export'
   and not exists(select 1 from public.cms_revisions where page_path = '/export');
+
+commit;
+
+-- Remove the mandatory workflow check; preserve revision approval and content checks.
+begin;
+
+create or replace function public.cms_check_approval(p_path text, p_content jsonb) returns void
+language plpgsql set search_path = '' as $$
+begin
+  if coalesce(length(trim(p_content->>'seoTitle')), 0) = 0
+    or coalesce(length(trim(p_content->>'seoDescription')), 0) = 0
+    or coalesce(length(trim(p_content->>'limitations')), 0) < 20
+    or coalesce(p_content->>'reviewedAt', '') !~ '^\d{4}-\d{2}-\d{2}$'
+    or (p_content->>'reviewedAt')::date > current_date
+    or jsonb_typeof(p_content->'related') is distinct from 'array'
+    or jsonb_array_length(p_content->'related') = 0
+  then raise exception 'CMS_REVIEW_REQUIRED'; end if;
+
+end;
+$$;
+revoke all on function public.cms_check_approval(text, jsonb) from public;
 
 commit;
 

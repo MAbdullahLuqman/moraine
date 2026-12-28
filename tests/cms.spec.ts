@@ -59,7 +59,14 @@ test('collections edit, preview, approve, publish exact revisions, and archive',
   expect((await request.get(path)).status()).toBe(404)
   await expect(
     page.getByRole('button', { name: 'Publish revision', exact: true }),
-  ).toBeDisabled()
+  ).toBeEnabled()
+  await page
+    .getByRole('button', { name: 'Publish revision', exact: true })
+    .click()
+  await expect(page.locator('.studio-message[role="status"]')).toContainText(
+    'Approve saved revision 2',
+  )
+  expect((await request.get(path)).status()).toBe(404)
   await page.getByRole('button', { name: 'Approve saved revision' }).click()
   await expect(
     page.getByRole('button', { name: 'Publish revision', exact: true }),
@@ -97,7 +104,7 @@ test('collections edit, preview, approve, publish exact revisions, and archive',
   )
   await expect(
     page.getByRole('button', { name: 'Publish revision', exact: true }),
-  ).toBeDisabled()
+  ).toBeEnabled()
   await page.getByLabel('Saved revision').selectOption('2')
   await expect(page.getByLabel('Title', { exact: true })).toHaveValue(title)
   page.once('dialog', (dialog) => dialog.accept())
@@ -120,7 +127,7 @@ test('collections edit, preview, approve, publish exact revisions, and archive',
   await page.goto('/admin/pages/transfer/gemini-to-claude')
   await page.getByRole('button', { name: 'Approve saved revision' }).click()
   await expect(page.locator('.studio-message[role="status"]')).toContainText(
-    'manual',
+    'content review date',
   )
   expect((await request.get('/transfer/gemini-to-claude')).status()).toBe(404)
   expect(
@@ -160,14 +167,23 @@ test('the supplied five pages import exactly as reviewed drafts', async ({
     await expect(page.getByLabel('SEO title', { exact: true })).toHaveValue(
       imported.seoTitle,
     )
-    await expect(
-      page.getByRole('button', { name: 'Publish revision', exact: true }),
-    ).toBeDisabled()
+    await expect(page.locator('.studio-publication')).toContainText(
+      'Approval required',
+    )
   }
   await page.goto('/admin/pages/export/gemini')
+  await page
+    .getByRole('button', { name: 'Publish revision', exact: true })
+    .click()
+  await expect(page.locator('.studio-message[role="status"]')).toContainText(
+    'Approve saved revision',
+  )
+  await expect(
+    page.getByRole('heading', { name: 'Publication review', exact: true }),
+  ).toBeFocused()
   await page.getByRole('button', { name: 'Approve saved revision' }).click()
   await expect(page.locator('.studio-message[role="status"]')).toContainText(
-    'manual',
+    'Revision 2 approved.',
   )
   await page.getByRole('button', { name: 'Preview', exact: true }).click()
   await expect(page.locator('.studio-preview h1')).toHaveText(

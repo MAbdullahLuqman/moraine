@@ -171,7 +171,7 @@ export function cmsError(error: { message?: string; code?: string }) {
     CMS_REVIEW_REQUIRED:
       'Add SEO fields, limitations, useful links, and a valid content review date before approval.',
     CMS_PAIR_CHECK_REQUIRED:
-      'Record a manual workflow check from the last 90 days, including the transfer or exported file and its limitations.',
+      'The database still requires the previous workflow check. Run migration 202612280003_optional_workflow_checks.sql to update the publishing rule.',
     CMS_ARCHIVED:
       'Restore this archived page to a draft before approving or publishing.',
     CMS_SUPERSEDED:

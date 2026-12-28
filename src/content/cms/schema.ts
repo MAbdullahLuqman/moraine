@@ -102,7 +102,7 @@ export type Publication = {
   created_at: string
 }
 
-export function approvalProblems(path: string, content: PageContent) {
+export function approvalProblems(content: PageContent) {
   const problems: string[] = []
   if (!content.seoTitle.trim() || !content.seoDescription.trim())
     problems.push('Add both SEO fields.')
@@ -115,22 +115,5 @@ export function approvalProblems(path: string, content: PageContent) {
     problems.push('Add a content review date that is not in the future.')
   if (!content.related.length)
     problems.push('Add at least one useful related link.')
-  if (
-    path.startsWith('/transfer/') ||
-    content.sourceDocument === 'phase-1-2026-12-28'
-  ) {
-    const checked = Date.parse(content.verificationDate)
-    const age = Date.now() - checked
-    if (
-      !Number.isFinite(checked) ||
-      age < 0 ||
-      age > 90 * 86400000 ||
-      content.verificationNotes.trim().length < 20
-    ) {
-      problems.push(
-        'Record a manual workflow check from the last 90 days, including the transfer or exported file and its limitations.',
-      )
-    }
-  }
   return problems
 }

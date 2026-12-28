@@ -79,7 +79,7 @@ export function RevisionEditor({
   })
   const dirty =
     editing && JSON.stringify(draft) !== JSON.stringify(initial.content)
-  const problems = approvalProblems(page.path, initial.content)
+  const problems = approvalProblems(initial.content)
 
   useEffect(() => {
     if (!dirty) return
@@ -321,13 +321,26 @@ export function RevisionEditor({
             className="studio-button studio-button-primary"
             disabled={
               pending ||
-              editing ||
-              !initial.approved_at ||
               page.archived ||
               job?.status === 'queued' ||
               setupRequired
             }
             onClick={() => {
+              if (editing) {
+                setMessage(
+                  'Save your draft first, then approve the saved revision before publishing.',
+                )
+                return
+              }
+              if (!initial.approved_at) {
+                setMessage(
+                  problems.length
+                    ? `Publication blocked: ${problems.join(' ')}`
+                    : `Approve saved revision ${initial.revision} before publishing.`,
+                )
+                document.getElementById('publication-review')?.focus()
+                return
+              }
               setMessage('')
               start(async () => {
                 try {
@@ -755,7 +768,7 @@ export function RevisionEditor({
                 draft.sourceDocument === 'phase-1-2026-12-28') && (
                 <>
                   <label htmlFor="verification-date">
-                    Manual workflow check date
+                    Workflow check date (optional)
                   </label>
                   <input
                     id="verification-date"
@@ -767,7 +780,7 @@ export function RevisionEditor({
                     }
                   />
                   <label htmlFor="verification-notes">
-                    Manual check notes (private)
+                    Workflow notes (optional, private)
                   </label>
                   <textarea
                     id="verification-notes"
@@ -882,7 +895,9 @@ export function RevisionEditor({
       )}
 
       <section className="studio-editor-card studio-review">
-        <h2>Publication review</h2>
+        <h2 id="publication-review" tabIndex={-1}>
+          Publication review
+        </h2>
         <p>
           Approval records this exact saved revision. Changes made afterwards
           are a new draft and need their own approval.
