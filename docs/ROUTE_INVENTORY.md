@@ -4,9 +4,9 @@
 
 Published in the registry: `/`, `/download`, `/help`, `/transfer`, `/export`, `/trust`, `/use-cases`, `/community`, `/about`, and four distinct use case pages at `/use-cases/developers`, `/use-cases/researchers`, `/use-cases/everyday-users`, and `/use-cases/organisations`. Sample and noindex: `/pricing`, `/security`, `/privacy`, `/transfer/chatgpt-to-claude`. Technical routes: `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/opengraph-image`, and the custom 404.
 
-The source registry contains 13 published pages, 4 noindex samples, and 28 proposed draft routes. Runtime CMS records can publish or archive managed routes without changing the source defaults. The staging environment keeps every page noindex and its sitemap empty.
+The source registry contains 13 published pages, 4 noindex samples, and 32 proposed draft routes. Runtime CMS records can publish or archive managed routes without changing the source defaults. The staging environment keeps every page noindex and its sitemap empty.
 
-Private admin routes: `/admin`, `/admin/transfer`, `/admin/export`, `/admin/use-cases`, `/admin/pages/[...path]`, and `/admin/inbox` provide the overview, page collections, revision editor, and support inbox. `/admin/login` provides sign-in. All require appropriate authorization, stay noindex, and are absent from the public registry and sitemap. Missing configuration denies admin access.
+Private admin routes: `/admin`, `/admin/transfer`, `/admin/export`, `/admin/use-cases`, `/admin/features`, `/admin/pages/[...path]`, and `/admin/inbox` provide the overview, page collections, revision editor, and support inbox. `/admin/login` provides sign-in. All require appropriate authorization, stay noindex, and are absent from the public registry and sitemap. Missing configuration denies admin access.
 
 ## Proposed, unpublished
 
@@ -33,3 +33,7 @@ The three hubs `/transfer`, `/export`, and `/use-cases` and their 15 child recor
 The supplied Phase 1 copy targets `/transfer/chatgpt-to-claude`, `/transfer/gemini-to-claude`, `/export/claude-conversation`, `/export/chatgpt`, and `/export/gemini`. It is imported as saved drafts until their saved revisions are approved and published. Workflow notes are optional following the owner’s updated instruction. Do not infer publication from route compilation or the existence of an editor record. The earlier `/export/claude` spelling is not implemented; the supplied canonical is `/export/claude-conversation`.
 
 Public navigation, footer child lists, and sitemap entries use live CMS snapshots. The general export hub is public. Support submissions use a Server Action on `/help`; the inbox has no public read endpoint.
+
+## Feature drafts
+
+Four feature pages are editable under `/admin/features`: `/context-preservation`, `/conversation-brief`, `/attachment-transfer`, and `/token-preview`. All start unpublished with placeholder copy and no content review date. They return 404 and stay out of public links and the sitemap until an approved revision is published. Apply `supabase/migrations/202612280004_feature_pages.sql` to existing databases, then initialize the page library to save their first drafts. The eight supporting pages await supplied names or URLs.

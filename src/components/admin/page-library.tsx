@@ -41,9 +41,9 @@ export function SetupNotice({
           <h2>Connect your content database</h2>
           <p>{error}</p>
           <p>
-            Run <code>supabase/migrations/202612280001_content_studio.sql</code>{' '}
-            in the Supabase SQL Editor, then reload this page. Your existing
-            public content stays available during setup.
+            Run <code>supabase/setup.sql</code> in the Supabase SQL Editor, then
+            reload this page. Your existing public content stays available
+            during setup.
           </p>
         </div>
       </section>
@@ -55,9 +55,9 @@ export function SetupNotice({
         <div>
           <h2>Your page library is ready to import</h2>
           <p>
-            Import all 18 page records. Existing published content keeps its
-            status; new transfer and export guides start as drafts. Existing
-            saved revisions are preserved.
+            Import all {pageSeeds.length} page records. Existing published
+            content keeps its status; new guides and feature pages start as
+            drafts. Existing saved revisions are preserved.
           </p>
           <InitializeLibrary />
         </div>
@@ -132,8 +132,8 @@ export function CollectionHeader({ family }: { family: PageRecord['family'] }) {
       <p className="eyebrow">Page collections / {familyLabels[family]}</p>
       <h1>{familyLabels[family]}</h1>
       <p>
-        Edit the main landing page and every guide beneath it. Save a revision,
-        review it, and publish when it is ready.
+        Edit the pages in this collection. Save a revision, review it, and
+        publish when it is ready.
       </p>
     </header>
   )

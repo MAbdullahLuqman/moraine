@@ -8,6 +8,10 @@ const routeSchema = z.object({
 })
 
 const proposed = [
+  '/context-preservation',
+  '/conversation-brief',
+  '/attachment-transfer',
+  '/token-preview',
   '/transfer/claude-to-chatgpt',
   '/transfer/chatgpt-to-gemini',
   '/transfer/gemini-to-chatgpt',

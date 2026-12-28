@@ -4,7 +4,11 @@
 
 `wrangler.json` pins the Worker name and `WORKER_SELF_REFERENCE` service to `moraine`, matching the deployment target in the Cloudflare logs. Keep both names identical; targeting the absent `moraine-website` Worker caused error 10143. The existing R2 bucket remains `moraine-website-opennext-cache`. Keep the Cloudflare dashboard Worker name set to `moraine` and remove any build command override targeting `moraine-website`. OpenNext generates the worker bundle; this configuration does not publish it by itself.
 
-Run `node tests/deployment.mjs` to check the self-reference before a deployment.
+The committed npm lockfile is the install source for CI and Cloudflare; run `npm ci`. CI uses npm throughout so it does not generate an unformatted `pnpm-lock.yaml` during installation.
+
+`npm run build:worker` builds Next.js and generates `.open-next/worker.js` with OpenNext. Wrangler's custom build command runs this automatically before a deploy. If the Cloudflare dashboard overrides build commands, use `npm run build:worker` for the build and `npx opennextjs-cloudflare deploy` for deployment, targeting `moraine`. Configure environment variables in the hosting environment. Build and dry-run checks do not authorize a live deployment.
+
+Run `node tests/deployment.mjs` after building the Worker to check generated assets, tooling, and the self-reference. CI builds the Worker through OpenNext, which invokes the regular Next.js production build.
 
 ## Admin authentication
 
@@ -18,9 +22,9 @@ Playwright uses a local mock Auth/Data API backed by embedded PostgreSQL, with t
 
 ## Content database and Help inbox
 
-Run the entire `supabase/setup.sql` file in the Supabase SQL Editor as the database owner. It combines the two versioned migrations and is safe to rerun: tables, revisions, support requests, and accounts are preserved. Existing functions and policies are updated in transactions. Do not drop tables to resolve an already-exists error. The initial CMS membership is granted to the confirmed owner account `abdullah@klarai.uk`.
+Run the entire `supabase/setup.sql` file in the Supabase SQL Editor as the database owner. It combines the versioned migrations and is safe to rerun: tables, revisions, support requests, and accounts are preserved. Existing functions and policies are updated in transactions. Do not drop tables to resolve an already-exists error. The initial CMS membership is granted to the confirmed owner account `abdullah@klarai.uk`.
 
-Open `/admin` and choose **Initialize page library** to import the 18 records. The transfer, export, and use-case hubs and four existing use cases preserve their source publication state; the existing ChatGPT-to-Claude sample remains a sample. New guides are drafts. The sidebar provides separate Transfers, Export, Use cases, and Help inbox sections. Main landing pages use the same revision editor as their guides.
+Open `/admin` and choose **Initialize page library** to import the 22 records. The transfer, export, and use-case hubs and four existing use cases preserve their source publication state; the existing ChatGPT-to-Claude sample remains a sample. New guides are drafts. The sidebar provides separate Transfers, Export, Use cases, Features, and Help inbox sections. Main landing pages use the same revision editor as their guides.
 
 Choose **Import Phase 1 copy** to save the five supplied pages without rewriting their public text or SEO fields. The import initializes missing source records, keeps old revisions, and avoids duplicating identical imports. The original publication date remains fixed. The source document recommends real transfer and export checks. The owner subsequently made workflow notes optional; they do not block approval or publication. Run `supabase/migrations/202612280003_optional_workflow_checks.sql` once on an existing database to remove the old mandatory gate. The import never fabricates those checks or marks new copy Live.
 
@@ -32,9 +36,11 @@ The same Supabase project shares its live content across environments. Use separ
 
 ## Release checks
 
-1. Install dependencies and run typecheck, lint, production build, `test:static`, `test:cms`, `node tests/deployment.mjs`, and Playwright. This workspace has an npm lockfile; do not assume a pnpm frozen-lockfile install until a pnpm lockfile is committed.
+1. Install dependencies and run typecheck, lint, production build, `test:static`, `test:cms`, `node tests/deployment.mjs`, and Playwright. Use `npm ci` with the committed `package-lock.json`.
 2. Deploy a preview with `NEXT_PUBLIC_DEPLOYMENT_ENV=staging`; verify `X-Robots-Tag` or page noindex, `/robots.txt` disallow, empty `/sitemap.xml`, and sample noindex.
 3. Review the live route inventory and redirects, production host, product facts, pair evidence, pricing, legal pages, structured data, and Chrome Web Store link with the founder.
 4. Only after approval, set `NEXT_PUBLIC_DEPLOYMENT_ENV=production` and the confirmed `NEXT_PUBLIC_SITE_URL`. Recheck canonicals, sitemap, robots, links, 404s, redirects, and real browser performance before changing DNS.
 
 Do not change the live domain or DNS without explicit approval. Database publication does not deploy the application.
+
+For an existing database, run `supabase/migrations/202612280004_feature_pages.sql` to add the four Features records without changing existing revisions or publication states. Open `/admin/features` and initialize the page library to save the placeholder drafts. They remain unpublished until explicitly approved and published.

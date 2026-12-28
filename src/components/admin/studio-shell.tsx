@@ -11,8 +11,14 @@ import {
 } from 'lucide-react'
 import { signOut } from '@/app/admin/actions'
 import { families, familyLabels } from '@/content/cms/schema'
+import { pageSeeds } from '@/content/cms/seed'
 
-const icons = { transfer: Repeat2, export: FileOutput, 'use-cases': FolderOpen }
+const icons = {
+  transfer: Repeat2,
+  export: FileOutput,
+  'use-cases': FolderOpen,
+  features: Layers3,
+}
 
 export function StudioShell({
   email,
@@ -47,11 +53,9 @@ export function StudioShell({
                 <Icon size={18} />
                 {familyLabels[family]}
                 <span>
-                  {family === 'transfer'
-                    ? '07'
-                    : family === 'export'
-                      ? '06'
-                      : '05'}
+                  {String(
+                    pageSeeds.filter((page) => page.family === family).length,
+                  ).padStart(2, '0')}
                 </span>
               </Link>
             )

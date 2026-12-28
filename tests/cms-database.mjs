@@ -25,6 +25,9 @@ await db.exec(
 await db.exec(
   readFileSync('supabase/migrations/202612280002_help_inbox.sql', 'utf8'),
 )
+await db.exec(
+  readFileSync('supabase/migrations/202612280004_feature_pages.sql', 'utf8'),
+)
 const today = new Date().toISOString().slice(0, 10)
 const content = {
   title: 'Carry your work forward',
@@ -69,9 +72,27 @@ await call('cms_initialize', [
 assert.equal(
   (await db.query('select count(*)::int as n from public.cms_revisions'))
     .rows[0].n,
-  18,
+  22,
   'initialization is idempotent',
 )
+for (const path of [
+  '/context-preservation',
+  '/conversation-brief',
+  '/attachment-transfer',
+  '/token-preview',
+]) {
+  const row = (
+    await db.query('select * from public.cms_pages where path = $1', [path])
+  ).rows[0]
+  assert.equal(row.family, 'features')
+  assert.equal(row.baseline, 'draft')
+  assert.equal(row.live_revision, null)
+  assert.equal(
+    (await call('cms_public_page', [path])).content,
+    null,
+    'feature drafts stay private',
+  )
+}
 await assert.rejects(
   () => db.query('update public.cms_pages set archived = true'),
   /permission denied/,

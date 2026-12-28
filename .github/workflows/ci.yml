@@ -5,19 +5,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10.26.0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: pnpm install
-      - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm format:check
-      - run: pnpm build
-      - run: pnpm test:static
-      - run: pnpm test:cms
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build:worker
+      - run: npm run test:static
+      - run: npm run test:cms
       - run: node tests/deployment.mjs
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

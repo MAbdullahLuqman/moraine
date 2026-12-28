@@ -83,7 +83,7 @@ export default async function Page({
             <h2>{familyLabels[family]}</h2>
             <p>
               {pages.filter((page) => page.family === family).length} pages ·
-              Landing page + guides
+              {familyLabels[family]}
             </p>
             <ArrowUpRight size={20} />
           </Link>

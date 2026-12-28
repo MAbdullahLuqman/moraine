@@ -24,12 +24,13 @@ test('collections edit, preview, approve, publish exact revisions, and archive',
     ['transfer', 7],
     ['export', 6],
     ['use-cases', 5],
+    ['features', 4],
   ] as const) {
     await page.goto(`/admin/${family}`)
     await expect(page.locator('.studio-library-row')).toHaveCount(count)
     await expect(
       page.locator('.studio-library-row').filter({ hasText: 'landing page' }),
-    ).toHaveCount(1)
+    ).toHaveCount(family === 'features' ? 0 : 1)
   }
 
   const path = isMobile ? '/export/chatgpt-to-markdown' : '/export/chatgpt'
@@ -192,4 +193,35 @@ test('the supplied five pages import exactly as reviewed drafts', async ({
   await expect(page.locator('.studio-preview')).not.toContainText(
     'Implementation overview',
   )
+})
+
+test('feature drafts can be edited and saved without publication', async ({
+  page,
+  request,
+  isMobile,
+}) => {
+  await page.goto('/admin/login')
+  await page.getByLabel('Email', { exact: true }).fill('admin@example.test')
+  await page.getByLabel('Password', { exact: true }).fill('test-password')
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await page.waitForURL(/\/admin$/)
+  await page
+    .getByRole('navigation', { name: 'Admin', exact: true })
+    .getByRole('link', { name: 'Features' })
+    .click()
+  await expect(page.locator('.studio-library-row')).toHaveCount(4)
+  const path = isMobile ? '/context-preservation' : '/conversation-brief'
+  await page.goto(`/admin/pages${path}`)
+  await page.getByRole('button', { name: 'Edit draft', exact: true }).click()
+  const title = isMobile
+    ? 'Context preservation draft for review'
+    : 'Conversation Brief draft for review'
+  await page.getByLabel('Title', { exact: true }).fill(title)
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click()
+  await expect(
+    page.getByText('Saved revision 2', { exact: true }),
+  ).toBeVisible()
+  await page.reload()
+  await expect(page.getByLabel('Title', { exact: true })).toHaveValue(title)
+  expect((await request.get(path)).status()).toBe(404)
 })

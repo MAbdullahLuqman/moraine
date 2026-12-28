@@ -51,6 +51,13 @@ test('drafts 404 and staging discovery files exclude routes', async ({
 }) => {
   expect((await request.get('/compare/moraine-vs-mem0')).status()).toBe(404)
   expect((await request.get('/transfer/claude-to-chatgpt')).status()).toBe(404)
+  for (const path of [
+    '/context-preservation',
+    '/conversation-brief',
+    '/attachment-transfer',
+    '/token-preview',
+  ])
+    expect((await request.get(path)).status(), path).toBe(404)
   expect(await (await request.get('/robots.txt')).text()).toContain(
     'Disallow: /',
   )

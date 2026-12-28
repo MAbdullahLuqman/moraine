@@ -1,10 +1,11 @@
 import { z } from 'zod'
 
-export const families = ['transfer', 'export', 'use-cases'] as const
+export const families = ['transfer', 'export', 'use-cases', 'features'] as const
 export const familyLabels = {
   transfer: 'Transfers',
   export: 'Export',
   'use-cases': 'Use cases',
+  features: 'Features',
 }
 export const managedPaths = [
   '/transfer',
@@ -25,6 +26,10 @@ export const managedPaths = [
   '/use-cases/researchers',
   '/use-cases/everyday-users',
   '/use-cases/organisations',
+  '/context-preservation',
+  '/conversation-brief',
+  '/attachment-transfer',
+  '/token-preview',
 ] as const
 
 export const managedPathSchema = z.enum(managedPaths)

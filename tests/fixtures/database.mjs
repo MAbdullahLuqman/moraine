@@ -25,5 +25,8 @@ export async function createTestDatabase() {
   await db.exec(
     readFileSync('supabase/migrations/202612280002_help_inbox.sql', 'utf8'),
   )
+  await db.exec(
+    readFileSync('supabase/migrations/202612280004_feature_pages.sql', 'utf8'),
+  )
   return db
 }

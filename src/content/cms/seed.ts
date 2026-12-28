@@ -21,10 +21,11 @@ function record(
   baseline: PageRecord['baseline'],
   content: Partial<PageContent> &
     Pick<PageContent, 'title' | 'summary' | 'body' | 'limitations'>,
+  family = path.split('/')[1] as PageRecord['family'],
 ): PageRecord {
   return {
     path,
-    family: path.split('/')[1] as PageRecord['family'],
+    family,
     baseline,
     content: contentSchema.parse({
       ...basics,
@@ -45,6 +46,27 @@ const pairs = [
 ]
 
 export const pageSeeds: PageRecord[] = [
+  ...[
+    ['/context-preservation', 'Context preservation'],
+    ['/conversation-brief', 'Conversation Brief'],
+    ['/attachment-transfer', 'Attachment transfer'],
+    ['/token-preview', 'Token preview'],
+  ].map(([path, title]) =>
+    record(
+      path,
+      'draft',
+      {
+        title,
+        summary: `An unpublished editorial draft for the ${title.toLowerCase()} feature page. Add reviewed copy before publishing.`,
+        body: `## ${title}\n\nThis page is an unpublished draft. Add the feature description, current behavior, useful instructions, and limitations before approval.`,
+        limitations:
+          'Feature behavior and limitations need editorial review before publication.',
+        reviewedAt: '',
+        publicationDate: '2026-12-28',
+      },
+      'features',
+    ),
+  ),
   record('/transfer', 'published', {
     title: 'A new assistant. The same train of thought.',
     summary:

@@ -11,6 +11,7 @@ for (const route of [
   '/transfer/[pair]/page',
   '/export/page',
   '/export/[slug]/page',
+  '/[feature]/page',
   '/use-cases/page',
   '/use-cases/[slug]/page',
   '/admin/page',
