@@ -4,6 +4,8 @@ import redirects from './src/config/redirects.json' with { type: 'json' }
 const withMDX = createMDX({ extension: /\.mdx?$/ })
 
 export default withMDX({
+  experimental: { serverActions: { bodySizeLimit: '5mb' } },
+  distDir: process.env.PLAYWRIGHT_TEST ? '.next-playwright' : '.next',
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   redirects: async () => redirects,
   headers: async () =>

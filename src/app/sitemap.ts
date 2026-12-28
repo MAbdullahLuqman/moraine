@@ -1,11 +1,13 @@
 import type { MetadataRoute } from 'next'
-import { publicRoutes } from '@/config/routes'
+import { getSiteRoutes } from '@/lib/cms/routes'
 import { site } from '@/config/site'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return site.environment === 'production'
-    ? publicRoutes.map((route) => ({
-        url: new URL(route.path, site.url).toString(),
-      }))
+    ? (await getSiteRoutes())
+        .filter((route) => route.status === 'published')
+        .map((route) => ({
+          url: new URL(route.path, site.url).toString(),
+        }))
     : []
 }

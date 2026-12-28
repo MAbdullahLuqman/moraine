@@ -16,6 +16,7 @@ import { AssistantShowcase } from '@/components/marketing/assistant-showcase'
 import { FeatureExplorer } from '@/components/marketing/feature-explorer'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { storeUrl } from '@/config/site'
+import { getPublicPages } from '@/lib/cms/store'
 
 export const metadata: Metadata = pageMetadata(
   'Moraine | Carry your work to any AI',
@@ -23,7 +24,8 @@ export const metadata: Metadata = pageMetadata(
   '/',
 )
 
-export default function Home() {
+export default async function Home() {
+  const available = new Set((await getPublicPages()).map((page) => page.path))
   return (
     <>
       <section className="cinematic-hero">
@@ -303,18 +305,20 @@ export default function Home() {
                 body: 'Explore a repeatable workflow for teams.',
                 href: '/use-cases/organisations',
               },
-            ].map(({ name, body, href, visual }) => (
-              <div className="use-case-card" key={name}>
-                <div className="case-visual" aria-hidden="true">
-                  {visual}
+            ]
+              .filter((item) => available.has(item.href))
+              .map(({ name, body, href, visual }) => (
+                <div className="use-case-card" key={name}>
+                  <div className="case-visual" aria-hidden="true">
+                    {visual}
+                  </div>
+                  <h3>{name}</h3>
+                  <p>{body}</p>
+                  <Link href={href} className="use-case-link">
+                    Explore {name.toLowerCase()} <ArrowUpRight size={17} />
+                  </Link>
                 </div>
-                <h3>{name}</h3>
-                <p>{body}</p>
-                <Link href={href} className="use-case-link">
-                  Explore {name.toLowerCase()} <ArrowUpRight size={17} />
-                </Link>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </section>

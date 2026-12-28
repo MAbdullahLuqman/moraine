@@ -1,4 +1,9 @@
 .next
+.next-playwright
+.open-next
+.wrangler
+# Preserve the supplied source for exact-copy checks.
+docs/source
 node_modules
 next-env.d.ts
 playwright-report

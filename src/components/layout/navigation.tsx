@@ -13,7 +13,10 @@ const links = [
   ['Help', '/help'],
 ] as const
 
-export function Navigation() {
+export function Navigation({ availablePaths }: { availablePaths: string[] }) {
+  const visibleLinks = links.filter(
+    ([, href]) => href.startsWith('/#') || availablePaths.includes(href),
+  )
   const [open, setOpen] = useState(false)
   const [compact, setCompact] = useState(false)
   useEffect(() => {
@@ -42,7 +45,7 @@ export function Navigation() {
           aria-label="Primary"
           className="site-nav hidden items-center gap-8 lg:ml-auto lg:flex"
         >
-          {links.map(([label, href]) => (
+          {visibleLinks.map(([label, href]) => (
             <Link href={href} key={label}>
               {label}
             </Link>
@@ -82,7 +85,7 @@ export function Navigation() {
             }
           }}
         >
-          {links.map(([label, href]) => (
+          {visibleLinks.map(([label, href]) => (
             <Link
               className="block rounded-lg p-3 text-sm font-semibold hover:bg-white"
               href={href}

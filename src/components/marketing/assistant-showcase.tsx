@@ -7,7 +7,10 @@ export function AssistantShowcase() {
   const [paused, setPaused] = useState(false)
 
   return (
-    <section className="assistant-showcase" aria-labelledby="assistant-showcase-title">
+    <section
+      className="assistant-showcase"
+      aria-labelledby="assistant-showcase-title"
+    >
       <div className="container-page assistant-showcase-heading">
         <p className="eyebrow">Works with 25 AI websites</p>
       </div>
@@ -16,7 +19,9 @@ export function AssistantShowcase() {
         role="group"
         aria-label="AI sites in Moraine"
       >
-        <div className={`assistant-showcase-track ${paused ? 'is-paused' : ''}`}>
+        <div
+          className={`assistant-showcase-track ${paused ? 'is-paused' : ''}`}
+        >
           {[false, true].map((duplicate) => (
             <ul key={String(duplicate)} aria-hidden={duplicate}>
               {showcaseAssistants.map((name) => (

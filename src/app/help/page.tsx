@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { ButtonLink } from '@/components/ui/button-link'
 import { site } from '@/config/site'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { SupportForm } from '@/components/marketing/support-form'
 
 export const metadata: Metadata = pageMetadata(
   'Moraine help centre | Set up and move a chat',
@@ -48,7 +49,7 @@ const questions = [
 export default function Page() {
   return (
     <>
-      <section className="bg-[#e9f1eb] py-16 sm:py-24">
+      <section className="interior-hero">
         <div className="container-page">
           <Breadcrumbs items={[{ name: 'Help', path: '/help' }]} />
           <p className="eyebrow">Help centre</p>
@@ -70,7 +71,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="container-page section grid gap-12 lg:grid-cols-[.65fr_1fr]">
+      <section className="interior-help container-page section grid gap-12 lg:grid-cols-[.65fr_1fr]">
         <div>
           <p className="eyebrow">Common questions</p>
           <h2 className="section-title mt-5">Find an answer.</h2>
@@ -89,11 +90,15 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section id="contact-support" className="support-section py-16 sm:py-20">
         <div className="container-page grid gap-8 md:grid-cols-2">
           <div>
-            <p className="eyebrow">More detail</p>
-            <h2 className="section-title mt-5">Keep exploring.</h2>
+            <p className="eyebrow">Here to help</p>
+            <h2 className="section-title mt-5">Let’s get your work moving.</h2>
+            <p className="body-lg mt-6">
+              Tell us where you got stuck. Include the source and destination
+              assistants, what you expected, and what happened instead.
+            </p>
             <div className="mt-7 flex flex-col items-start gap-4">
               <Link
                 className="font-bold text-green hover:underline"
@@ -115,24 +120,16 @@ export default function Page() {
                 Check pricing status{' '}
                 <ArrowUpRight className="inline" size={17} />
               </Link>
+              <a
+                className="font-bold text-green hover:underline"
+                href={`mailto:${site.contactEmail}?subject=Moraine%20support`}
+              >
+                Or email Moraine support{' '}
+                <ArrowUpRight className="inline" size={17} />
+              </a>
             </div>
           </div>
-          <div className="rounded-2xl border border-[var(--line)] bg-paper p-8">
-            <h2 className="text-2xl font-bold">
-              Need help with a specific handoff?
-            </h2>
-            <p className="mt-4 leading-7 text-muted">
-              Tell us which assistants you used, what you expected to move, and
-              what happened. Avoid sending private conversation content unless
-              you choose to share it.
-            </p>
-            <a
-              className="mt-6 inline-flex items-center gap-2 font-bold text-green hover:underline"
-              href={`mailto:${site.contactEmail}?subject=Moraine%20support`}
-            >
-              Email Moraine support <ArrowUpRight size={17} />
-            </a>
-          </div>
+          <SupportForm />
         </div>
       </section>
     </>

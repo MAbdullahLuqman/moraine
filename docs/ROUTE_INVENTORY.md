@@ -2,11 +2,11 @@
 
 ## Implemented in this milestone
 
-Published in the registry: `/`, `/download`, `/help`, `/transfer`, `/trust`, `/use-cases`, `/community`, `/about`, and four distinct use case pages at `/use-cases/developers`, `/use-cases/researchers`, `/use-cases/everyday-users`, and `/use-cases/organisations`. Sample and noindex: `/pricing`, `/security`, `/privacy`, `/transfer/chatgpt-to-claude`. Technical routes: `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/opengraph-image`, and the custom 404.
+Published in the registry: `/`, `/download`, `/help`, `/transfer`, `/export`, `/trust`, `/use-cases`, `/community`, `/about`, and four distinct use case pages at `/use-cases/developers`, `/use-cases/researchers`, `/use-cases/everyday-users`, and `/use-cases/organisations`. Sample and noindex: `/pricing`, `/security`, `/privacy`, `/transfer/chatgpt-to-claude`. Technical routes: `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/opengraph-image`, and the custom 404.
 
-Registry totals: 12 published pages, 4 noindex samples, and 25 unpublished draft routes. The staging environment keeps every page noindex and its sitemap empty.
+The source registry contains 13 published pages, 4 noindex samples, and 28 proposed draft routes. Runtime CMS records can publish or archive managed routes without changing the source defaults. The staging environment keeps every page noindex and its sitemap empty.
 
-Development-only: `/admin` shows a read-only overview of the route registry and content records. It returns 404 in production builds and is absent from the public registry and sitemap.
+Private admin routes: `/admin`, `/admin/transfer`, `/admin/export`, `/admin/use-cases`, `/admin/pages/[...path]`, and `/admin/inbox` provide the overview, page collections, revision editor, and support inbox. `/admin/login` provides sign-in. All require appropriate authorization, stay noindex, and are absent from the public registry and sitemap. Missing configuration denies admin access.
 
 ## Proposed, unpublished
 
@@ -25,3 +25,11 @@ Seven HTML paths are absent from the route registry: `/second-opinion/`, `/conta
 Of the ten HTML paths that matched the registry in that crawl, `/`, `/use-cases/`, `/help/`, and `/about/` now have published pages. `/pricing/`, `/security/`, and `/privacy/` are noindex overviews. `/developers/` and `/teams/` remain absent because their content lives under `/use-cases/`; `/guides/` remains a draft that returns 404.
 
 The crawl also found a 302 at `/api/license/portal` to `https://moraine.systems/pricing/` and eleven asset URLs. Check the portal and any external links to those assets before replacing the old host. Confirm live responses, traffic, backlinks, and suitable destinations before preserving or redirecting each HTML path.
+
+## CMS-managed routes
+
+The three hubs `/transfer`, `/export`, and `/use-cases` and their 15 child records are editable in Supabase. Transfer children: `chatgpt-to-claude`, `gemini-to-claude`, `chatgpt-to-gemini`, `gemini-to-chatgpt`, `claude-to-chatgpt`, `chatgpt-to-perplexity`. Export children: `chatgpt`, `claude-conversation`, `gemini`, `grok`, `chatgpt-to-markdown`. Use-case children: `developers`, `researchers`, `everyday-users`, `organisations`.
+
+The supplied Phase 1 copy targets `/transfer/chatgpt-to-claude`, `/transfer/gemini-to-claude`, `/export/claude-conversation`, `/export/chatgpt`, and `/export/gemini`. It is imported as saved drafts until the required manual checks and approvals exist. Do not infer publication from route compilation or the existence of an editor record. The earlier `/export/claude` spelling is not implemented; the supplied canonical is `/export/claude-conversation`.
+
+Public navigation, footer child lists, and sitemap entries use live CMS snapshots. The general export hub is public. Support submissions use a Server Action on `/help`; the inbox has no public read endpoint.

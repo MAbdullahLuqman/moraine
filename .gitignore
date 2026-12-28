@@ -1,6 +1,10 @@
 node_modules
 .pnpm-store
 .next
+.next-playwright
+.open-next
+.wrangler
+.dev.vars*
 out
 playwright-report
 test-results

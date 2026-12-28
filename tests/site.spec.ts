@@ -1,28 +1,5 @@
 import { test, expect } from '@playwright/test'
 
-test('development admin shows repository status without publishing controls', async ({
-  page,
-}) => {
-  await page.goto('/admin')
-  await expect(
-    page.getByRole('heading', { name: 'Your site, at a glance.' }),
-  ).toBeVisible()
-  await expect(page.getByText('Published pages')).toBeVisible()
-  await expect(page.getByText('Noindex samples')).toBeVisible()
-  await expect(page.getByText('Draft routes')).toBeVisible()
-  await expect(
-    page.getByRole('link', { name: 'View Moraine community' }),
-  ).toHaveAttribute('href', '/community')
-  await expect(page.getByRole('button', { name: /publish|save/i })).toHaveCount(
-    0,
-  )
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true)
-})
-
 test('homepage, navigation, demo, and published routes', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -32,6 +9,7 @@ test('homepage, navigation, demo, and published routes', async ({ page }) => {
     'content',
     /noindex/,
   )
+  const titles = new Set([await page.title()])
   for (const path of [
     '/pricing',
     '/security',
@@ -41,6 +19,7 @@ test('homepage, navigation, demo, and published routes', async ({ page }) => {
     '/download',
     '/help',
     '/transfer',
+    '/export',
     '/trust',
     '/use-cases',
     '/transfer/chatgpt-to-claude',
@@ -53,6 +32,10 @@ test('homepage, navigation, demo, and published routes', async ({ page }) => {
     expect(response?.status()).toBe(200)
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
+    await expect(page.locator('meta[name="description"]')).toHaveCount(1)
+    const title = await page.title()
+    expect(titles.has(title), `${path}: unique title`).toBe(false)
+    titles.add(title)
   }
   await page.goto('/transfer/chatgpt-to-claude')
   await expect(page.getByText('Sample page:')).toBeVisible()
@@ -106,13 +89,14 @@ test('assistant showcase lists 25 sites and can pause', async ({ page }) => {
   await page.goto('/')
   const showcase = page.locator('.assistant-showcase')
   await expect(showcase.locator('ul').first().locator('li')).toHaveCount(25)
-  await expect(showcase.locator('ul').first().getByText('ChatGPT')).toBeVisible()
+  await expect(
+    showcase.locator('ul').first().getByText('ChatGPT'),
+  ).toBeVisible()
   const pause = showcase.getByRole('button', { name: 'Pause names' })
   await pause.click()
-  await expect(showcase.getByRole('button', { name: 'Resume names' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
+  await expect(
+    showcase.getByRole('button', { name: 'Resume names' }),
+  ).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('use case overview and help centre connect to published guidance', async ({
@@ -264,8 +248,9 @@ test('example chat follows the pointer into the Moraine sidebox', async ({
   await expect(connectors).toHaveCount(0)
 })
 
-
-test('homepage header contracts on scroll and expands at the top', async ({ page }) => {
+test('homepage header contracts on scroll and expands at the top', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const header = page.getByRole('banner')
@@ -274,4 +259,50 @@ test('homepage header contracts on scroll and expands at the top', async ({ page
   await expect(header).toHaveAttribute('data-compact', 'true')
   await page.evaluate(() => window.scrollTo(0, 0))
   await expect(header).toHaveAttribute('data-compact', 'false')
+})
+
+test('public pages share the homepage header and pricing has four plans', async ({
+  page,
+}) => {
+  const readHeader = () =>
+    page.locator('.site-header').evaluate((element) => {
+      const style = getComputedStyle(element)
+      const logo = element.querySelector('img')!
+      return {
+        radius: style.borderRadius,
+        color: style.color,
+        background: style.backgroundColor,
+        width: style.width,
+        logoWidth: getComputedStyle(logo).width,
+      }
+    })
+  await page.goto('/')
+  const reference = await readHeader()
+  for (const path of [
+    '/transfer',
+    '/export',
+    '/use-cases',
+    '/help',
+    '/pricing',
+    '/about',
+  ]) {
+    await page.goto(path)
+    expect(await readHeader(), `${path}: homepage header`).toEqual(reference)
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      `${path}: no overflow`,
+    ).toBe(true)
+  }
+  await page.goto('/pricing')
+  await expect(page.locator('.pricing-plan')).toHaveCount(4)
+  await expect(page.locator('.pricing-plan-featured h2')).toHaveText('Pro')
+  await expect(page.getByText('Opening soon', { exact: true })).toHaveCount(3)
+  await page.goto('/export')
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Footer Export', exact: true })
+      .getByRole('link', { name: 'Export', exact: true }),
+  ).toHaveAttribute('href', '/export')
 })

@@ -3,6 +3,7 @@ import { Navigation } from '@/components/layout/navigation'
 import { Footer } from '@/components/layout/footer'
 import { JsonLd, organization, website, software } from '@/lib/seo/schema'
 import { site } from '@/config/site'
+import { getSiteRoutes } from '@/lib/cms/routes'
 import '@/styles/globals.css'
 
 export const metadata: Metadata = {
@@ -13,11 +14,16 @@ export const metadata: Metadata = {
       : { index: false, follow: false },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const siteRoutes = await getSiteRoutes()
+  const availablePaths = siteRoutes.map((route) => route.path)
+  const publishedPaths = siteRoutes
+    .filter((route) => route.status === 'published')
+    .map((route) => route.path)
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a
           href="#main"
@@ -25,9 +31,12 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Navigation />
+        <Navigation availablePaths={availablePaths} />
         <main id="main">{children}</main>
-        <Footer />
+        <Footer
+          availablePaths={availablePaths}
+          publishedPaths={publishedPaths}
+        />
         <JsonLd data={organization} />
         <JsonLd data={website} />
         <JsonLd data={software} />

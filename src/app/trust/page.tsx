@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { InfoPage } from '@/components/marketing/info-page'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata: Metadata = pageMetadata(
@@ -6,34 +7,37 @@ export const metadata: Metadata = pageMetadata(
   'How Moraine prepares transfers in your browser and what to review before sending.',
   '/trust',
 )
+
 export default function Page() {
   return (
-    <article className="container-page section max-w-4xl">
-      <p className="eyebrow">Trust center</p>
-      <h1 className="section-title mt-5">Know what moves, and when.</h1>
-      <p className="body-lg mt-6">
-        Moraine prepares conversation transfers in your browser. According to
-        the current Chrome Web Store listing, it does not route your
-        conversations through Moraine servers or automatically send a message to
-        the destination assistant.
-      </p>
-      <h2 className="mt-12 text-2xl font-bold">Your review step</h2>
-      <p className="mt-4 leading-7 text-muted">
-        Check the draft and any attachments before pressing Send. Some
-        assistants receive text instead of files, and some files require manual
-        reattachment.
-      </p>
-      <h2 className="mt-10 text-2xl font-bold">Website analytics</h2>
-      <p className="mt-4 leading-7 text-muted">
-        This staging website has no active analytics provider. Any future
-        website analytics will be reviewed separately from the extension’s
-        privacy behavior and will not collect conversation content.
-      </p>
-      <p className="mt-10 text-xs text-muted">
-        Source: current public Chrome Web Store listing. Last reviewed 21
-        December 2026. Security and privacy overviews are available; formal
-        policy language still requires founder review.
-      </p>
-    </article>
+    <InfoPage
+      label="Trust"
+      title="Know what moves, and when."
+      answer="Moraine prepares conversation transfers in your browser. According to the Chrome Web Store listing, conversations do not route through Moraine servers. You inspect the draft and decide when to press Send."
+      sections={[
+        {
+          title: 'Your review step',
+          body: 'Check the text and any attachments in the destination assistant. File support and formatting vary; some files need manual reattachment. Remove anything you do not want to share.',
+        },
+        {
+          title: 'Your next assistant',
+          body: 'The destination assistant receives the content you choose to send. Consider its data practices and your organisation’s policies before sharing sensitive material.',
+        },
+        {
+          title: 'Website analytics',
+          body: 'This staging website has no active analytics provider. Any future website analytics require a separate review from extension privacy.',
+        },
+        {
+          title: 'An informed evaluation',
+          body: 'Test representative, non-sensitive conversations before relying on a workflow. Exact pair behavior, file handling, security statements and formal policies still need review.',
+        },
+      ]}
+      note="Source: public Chrome Web Store listing, reviewed 21 December 2026. This is a product overview, not a security audit or approved legal privacy policy."
+      links={[
+        { label: 'Privacy overview', href: '/privacy' },
+        { label: 'Security overview', href: '/security' },
+        { label: 'Help centre', href: '/help' },
+      ]}
+    />
   )
 }

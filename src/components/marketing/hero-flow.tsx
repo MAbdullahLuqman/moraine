@@ -12,10 +12,30 @@ import { GripVertical } from 'lucide-react'
 import { track } from '@/lib/analytics'
 
 const chats = [
-  { title: 'Launch plan', assistant: 'Gemini', logo: '/assistants/gemini.svg', messages: 12 },
-  { title: 'Research notes', assistant: 'Claude', logo: '/assistants/claude.svg', messages: 8 },
-  { title: 'Trip ideas', assistant: 'ChatGPT', logo: '/assistants/chatgpt.svg', messages: 6 },
-  { title: 'Bug fix', assistant: 'Grok', logo: '/assistants/grok.svg', messages: 10 },
+  {
+    title: 'Launch plan',
+    assistant: 'Gemini',
+    logo: '/assistants/gemini.svg',
+    messages: 12,
+  },
+  {
+    title: 'Research notes',
+    assistant: 'Claude',
+    logo: '/assistants/claude.svg',
+    messages: 8,
+  },
+  {
+    title: 'Trip ideas',
+    assistant: 'ChatGPT',
+    logo: '/assistants/chatgpt.svg',
+    messages: 6,
+  },
+  {
+    title: 'Bug fix',
+    assistant: 'Grok',
+    logo: '/assistants/grok.svg',
+    messages: 10,
+  },
 ] as const
 
 type ChatTitle = (typeof chats)[number]['title']

@@ -17,5 +17,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm build
       - run: pnpm test:static
+      - run: pnpm test:cms
+      - run: node tests/deployment.mjs
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test
